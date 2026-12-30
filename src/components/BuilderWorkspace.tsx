@@ -181,14 +181,14 @@ export function BuilderWorkspace() {
   return (
     <div className="h-screen flex flex-col bg-slate-100 overflow-hidden">
       {/* Top Navbar */}
-      <header className="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3 shrink-0 z-30">
+      <header className="h-16 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3 shrink-0 z-30">
         <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center" aria-label="BrilliantCV Home">
+          <Link href="/" className="flex items-center shrink-0" aria-label="BrilliantCV Home">
             <BrandLogo variant="light" compactOnMobile size="sm" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700" title={ats.tips.join(' • ') || 'Great ATS score!'}>
-            <Gauge className={`w-3.5 h-3.5 ${ats.score >= 80 ? 'text-emerald-600' : 'text-amber-600'}`} />
+          <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B2B59]/5 text-xs font-semibold text-[#0B2B59]" title={ats.tips.join(' • ') || 'Great ATS score!'}>
+            <Gauge className={`w-3.5 h-3.5 ${ats.score >= 80 ? 'text-[#087CCB]' : 'text-[#FF7900]'}`} />
             <span>ATS Score: {ats.score}/100</span>
           </div>
         </div>
@@ -198,13 +198,13 @@ export function BuilderWorkspace() {
           <button
             type="button"
             onClick={() => setGalleryOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-[#087CCB] text-xs font-semibold text-[#0B2B59] transition cursor-pointer"
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-blue-600" />
+            <LayoutGrid className="w-3.5 h-3.5 text-[#087CCB]" />
             <span className="hidden sm:inline">{selectedTemplate.name}</span>
             <span className="sm:hidden">Templates</span>
             {selectedTemplate.tier === 'pro' && (
-              <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">
+              <span className="px-1.5 py-0.5 rounded bg-[#FF7900]/15 text-[#FF7900] text-[10px] font-bold">
                 PRO
               </span>
             )}
@@ -218,16 +218,16 @@ export function BuilderWorkspace() {
                 setCustomizeOpen((v) => !v);
                 setDownloadMenuOpen(false);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-[#087CCB] text-xs font-semibold text-[#0B2B59] transition cursor-pointer"
             >
-              <Palette className="w-3.5 h-3.5 text-slate-600" />
+              <Palette className="w-3.5 h-3.5 text-[#087CCB]" />
               <span className="hidden sm:inline">Style</span>
             </button>
 
             {customizeOpen && (
               <div className="absolute right-0 mt-2 w-64 rounded-xl bg-white shadow-xl border border-slate-200 p-4 z-40 space-y-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Accent Color</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#4B4B4B] mb-2">Accent Color</p>
                   <div className="flex flex-wrap gap-2">
                     {ACCENT_COLORS.map((c) => (
                       <button
@@ -235,7 +235,7 @@ export function BuilderWorkspace() {
                         type="button"
                         onClick={() => setSettings((s) => ({ ...s, accentColor: c.value }))}
                         className={`w-6 h-6 rounded-full border-2 cursor-pointer ${
-                          settings.accentColor === c.value ? 'border-slate-900 scale-110' : 'border-transparent'
+                          settings.accentColor === c.value ? 'border-[#0B2B59] scale-110' : 'border-transparent'
                         }`}
                         style={{ backgroundColor: c.value }}
                         title={c.name}
@@ -244,7 +244,7 @@ export function BuilderWorkspace() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Font Family</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#4B4B4B] mb-1.5">Font Family</p>
                   <div className="grid grid-cols-3 gap-1.5 text-xs font-semibold">
                     {(['sans', 'serif', 'mono'] as const).map((f) => (
                       <button
@@ -253,8 +253,8 @@ export function BuilderWorkspace() {
                         onClick={() => setSettings((s) => ({ ...s, fontFamily: f }))}
                         className={`py-1.5 rounded-lg border capitalize cursor-pointer ${
                           settings.fontFamily === f
-                            ? 'bg-slate-900 text-white border-slate-900'
-                            : 'bg-white text-slate-700 border-slate-200'
+                            ? 'bg-[#0B2B59] text-white border-[#0B2B59]'
+                            : 'bg-white text-[#4B4B4B] border-slate-200'
                         }`}
                       >
                         {f}
@@ -275,8 +275,8 @@ export function BuilderWorkspace() {
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               userPlan === 'pro'
-                ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+                ? 'bg-[#087CCB]/15 text-[#0B2B59] hover:bg-[#087CCB]/25'
+                : 'bg-[#FF7900]/10 text-[#FF7900] border border-[#FF7900]/30 hover:bg-[#FF7900]/20'
             }`}
           >
             <Crown className="w-3.5 h-3.5" />
@@ -293,8 +293,8 @@ export function BuilderWorkspace() {
               }}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-xs transition cursor-pointer ${
                 isDownloadLocked
-                  ? 'bg-amber-600 hover:bg-amber-700'
-                  : 'bg-blue-600 hover:bg-blue-700'
+                  ? 'bg-[#FF7900] hover:bg-[#e56d00]'
+                  : 'bg-[#0B2B59] hover:bg-[#087CCB]'
               }`}
             >
               {isDownloadLocked ? <Lock className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
@@ -371,12 +371,12 @@ export function BuilderWorkspace() {
         >
           {/* Preview Lock Banner for Free Users viewing Paid Templates */}
           {isDownloadLocked && (
-            <div className="w-full max-w-[794px] mb-4 px-4 py-3 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <div className="w-full max-w-[794px] mb-4 px-4 py-3 rounded-xl bg-[#0B2B59] text-white flex flex-wrap items-center justify-between gap-3 shadow-lg">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-                <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#FF7900] shrink-0" />
                 <span>
                   <strong>Free Preview Mode:</strong> You&apos;re previewing{' '}
-                  <span className="text-amber-300 font-semibold">{selectedTemplate.name}</span>.
+                  <span className="text-[#FF7900] font-semibold">{selectedTemplate.name}</span>.
                   Upgrade to download in PDF, DOCX, DOC & JPG.
                 </span>
               </div>
@@ -386,7 +386,7 @@ export function BuilderWorkspace() {
                   setBlockedTemplateName(selectedTemplate.name);
                   setPricingOpen(true);
                 }}
-                className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition cursor-pointer shrink-0"
+                className="px-3.5 py-1.5 rounded-lg bg-[#FF7900] hover:bg-[#e56d00] text-white text-xs font-extrabold transition cursor-pointer shrink-0"
               >
                 Unlock for ₹59/mo
               </button>

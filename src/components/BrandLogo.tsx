@@ -15,19 +15,19 @@ export function BrandLogo({
   className = '',
 }: BrandLogoProps) {
   const heightClasses = {
-    sm: 'h-8 w-auto',
-    md: 'h-10 sm:h-11 w-auto',
-    lg: 'h-12 sm:h-14 w-auto',
+    sm: 'h-10 sm:h-11 w-auto',
+    md: 'h-12 sm:h-14 md:h-16 w-auto',
+    lg: 'h-14 sm:h-16 md:h-[72px] w-auto',
   };
 
   const iconSizes = {
-    sm: 'w-8 h-8',
-    md: 'w-9 h-9',
-    lg: 'w-11 h-11',
+    sm: 'w-10 h-10',
+    md: 'w-11 h-11',
+    lg: 'w-12 h-12',
   };
 
   const darkWrapper =
-    variant === 'dark' ? 'bg-white rounded-xl px-3 py-1.5 shadow-sm' : '';
+    variant === 'dark' ? 'bg-white rounded-2xl px-4 py-2 shadow-md' : '';
 
   return (
     <span className={`inline-flex items-center select-none ${darkWrapper} ${className}`}>
@@ -35,8 +35,9 @@ export function BrandLogo({
         <Image
           src="/logo-icon.png"
           alt="BrilliantCV — A BitaByte Product"
-          width={64}
-          height={64}
+          width={256}
+          height={256}
+          quality={100}
           priority
           className={`sm:hidden ${iconSizes[size]} object-contain rounded-lg`}
         />
@@ -44,8 +45,9 @@ export function BrandLogo({
       <Image
         src="/logo-full.png"
         alt="BrilliantCV Resume Builder — A BitaByte Product"
-        width={1200}
-        height={400}
+        width={2000}
+        height={666}
+        quality={100}
         priority
         className={`${compactOnMobile ? 'hidden sm:block' : 'block'} ${heightClasses[size]} object-contain`}
       />

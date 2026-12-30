@@ -105,45 +105,45 @@ export function PricingModal({
           </div>
 
           {/* Pro Plan ₹59/mo */}
-          <div className="rounded-xl border-2 border-blue-600 p-5 flex flex-col justify-between bg-blue-50/30 relative">
-            <span className="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-xs">
+          <div className="rounded-xl border-2 border-[#FF7900] p-5 flex flex-col justify-between bg-[#0B2B59]/[0.03] relative">
+            <span className="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-[#FF7900] text-white text-xs font-bold shadow-xs">
               Most Popular
             </span>
 
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+                <span className="text-sm font-bold uppercase tracking-wider text-[#FF7900] flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4" /> Pro Plan
                 </span>
                 {currentPlan === 'pro' && (
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#087CCB]/15 text-[#0B2B59]">
                     Active
                   </span>
                 )}
               </div>
               <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-3xl font-extrabold text-slate-900">₹59</span>
-                <span className="text-sm text-slate-600">/ month</span>
+                <span className="text-3xl font-extrabold text-[#0B2B59]">₹59</span>
+                <span className="text-sm text-[#4B4B4B]">/ month</span>
               </div>
-              <p className="text-xs text-slate-600 mt-1">
+              <p className="text-xs text-[#4B4B4B] mt-1">
                 Cancel anytime • UPI, Cards & Netbanking supported
               </p>
 
-              <ul className="mt-5 space-y-2.5 text-sm text-slate-800">
+              <ul className="mt-5 space-y-2.5 text-sm text-[#0B2B59]">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#FF7900] shrink-0" />
                   <strong>All 10 Templates</strong> (4 Free + 6 Pro)
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#FF7900] shrink-0" />
                   Unlimited <strong>PDF, DOCX, DOC, JPG & PNG</strong> downloads
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#FF7900] shrink-0" />
                   Custom accent colors & typography
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-blue-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#FF7900] shrink-0" />
                   Real-time ATS Score & keyword tips
                 </li>
               </ul>
@@ -154,7 +154,7 @@ export function PricingModal({
                 onUpgradeToPro();
                 onClose();
               }}
-              className="mt-6 w-full py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 transition cursor-pointer"
+              className="mt-6 w-full py-2.5 rounded-xl text-sm font-bold bg-[#FF7900] hover:bg-[#e56d00] text-white shadow-md shadow-[#FF7900]/20 transition cursor-pointer"
             >
               {currentPlan === 'pro' ? 'Pro Plan Active ✓' : 'Unlock Pro for ₹59/month'}
             </button>
