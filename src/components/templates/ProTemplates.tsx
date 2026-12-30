@@ -148,7 +148,7 @@ export function TechTerminalTemplate({ data, accent }: TemplateProps) {
       {data.skills.length > 0 && (
         <section className="mt-4">
           <h2 className="text-xs font-mono font-bold uppercase tracking-wider mb-2" style={{ color: accent }}>
-            // Tech Stack
+            {'// Tech Stack'}
           </h2>
           <div className="space-y-1.5">
             {data.skills.map((s) => (
@@ -170,7 +170,7 @@ export function TechTerminalTemplate({ data, accent }: TemplateProps) {
       {data.experience.length > 0 && (
         <section className="mt-5">
           <h2 className="text-xs font-mono font-bold uppercase tracking-wider mb-2.5" style={{ color: accent }}>
-            // Experience
+            {'// Experience'}
           </h2>
           <div className="space-y-3.5">
             {data.experience.map((exp) => (
@@ -195,7 +195,7 @@ export function TechTerminalTemplate({ data, accent }: TemplateProps) {
       {data.projects.length > 0 && (
         <section className="mt-5">
           <h2 className="text-xs font-mono font-bold uppercase tracking-wider mb-2" style={{ color: accent }}>
-            // Open Source & Projects
+            {'// Open Source & Projects'}
           </h2>
           <div className="grid grid-cols-2 gap-3">
             {data.projects.map((p) => (
@@ -212,7 +212,7 @@ export function TechTerminalTemplate({ data, accent }: TemplateProps) {
       {data.education.length > 0 && (
         <section className="mt-4">
           <h2 className="text-xs font-mono font-bold uppercase tracking-wider mb-1.5" style={{ color: accent }}>
-            // Education
+            {'// Education'}
           </h2>
           {data.education.map((edu) => (
             <div key={edu.id} className="flex justify-between text-[11px]">

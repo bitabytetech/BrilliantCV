@@ -15,28 +15,26 @@ import {
 import { TEMPLATES } from '@/data/templates';
 import { DEMO_RESUME } from '@/data/demoResume';
 import { ResumeRenderer } from '@/components/templates/ResumeRenderer';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Navbar */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-slate-900">
-            <span className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-base font-black">
-              B
-            </span>
-            <span>BrilliantCV</span>
+          <Link href="/" className="flex items-center" aria-label="BrilliantCV Home">
+            <BrandLogo variant="light" compactOnMobile size="md" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-            <a href="#templates" className="hover:text-slate-900 transition">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#4B4B4B]" aria-label="Primary Navigation">
+            <a href="#templates" className="hover:text-[#0B2B59] transition">
               Templates (10)
             </a>
-            <a href="#formats" className="hover:text-slate-900 transition">
+            <a href="#formats" className="hover:text-[#0B2B59] transition">
               Export Formats
             </a>
-            <a href="#pricing" className="hover:text-slate-900 transition">
+            <a href="#pricing" className="hover:text-[#0B2B59] transition">
               Pricing (₹59/mo)
             </a>
           </nav>
@@ -44,7 +42,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/builder"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0B2B59] hover:bg-[#087CCB] text-white text-sm font-bold shadow-sm transition"
             >
               Build Resume Free
               <ArrowRight className="w-4 h-4" />
@@ -296,8 +294,27 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-4 sm:px-6 border-t border-slate-200 bg-slate-50 text-center text-xs text-slate-500">
-        <p>© 2026 BrilliantCV. Built with Next.js & Tailwind CSS.</p>
+      <footer className="bg-[#0B2B59] text-white border-t border-[#087CCB]/30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col items-center md:items-start gap-2">
+            <BrandLogo variant="dark" size="md" />
+            <p className="text-xs text-slate-300">
+              Create Professional Resumes. Build Your Future.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-300">
+            <a href="#templates" className="hover:text-white transition">Templates</a>
+            <a href="#formats" className="hover:text-white transition">Export Formats</a>
+            <a href="#pricing" className="hover:text-white transition">Pricing</a>
+            <Link href="/builder" className="hover:text-[#FF7900] transition">Resume Builder</Link>
+          </div>
+
+          <div className="text-center md:text-right text-xs text-slate-300 space-y-1">
+            <p className="font-bold text-[#FF7900]">A BitaByte Product</p>
+            <p>© 2026 BitaByte Technologies. All rights reserved.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );

@@ -28,6 +28,8 @@ import {
 } from '@/types/resume';
 import { calculateAtsScore } from '@/utils/atsScore';
 import { exportResume } from '@/utils/exportResume';
+import { trackEvent } from '@/utils/analytics';
+import { BrandLogo } from './BrandLogo';
 import { ResumeEditorForm } from './ResumeEditorForm';
 import { ResumeRenderer } from './templates/ResumeRenderer';
 import { TemplateGalleryModal } from './TemplateGalleryModal';
@@ -65,33 +67,40 @@ export function BuilderWorkspace() {
 
   // Hydrate from localStorage + URL param
   useEffect(() => {
-    try {
-      const savedData = localStorage.getItem(STORAGE_KEYS.DATA);
-      if (savedData) setResumeData(JSON.parse(savedData));
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEYS.DATA);
+        if (savedData) setResumeData(JSON.parse(savedData));
 
-      const savedPlan = localStorage.getItem(STORAGE_KEYS.PLAN) as PlanType | null;
-      if (savedPlan === 'free' || savedPlan === 'pro') setUserPlan(savedPlan);
+        const savedPlan = localStorage.getItem(STORAGE_KEYS.PLAN) as PlanType | null;
+        if (savedPlan === 'free' || savedPlan === 'pro') setUserPlan(savedPlan);
 
-      const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-      if (savedSettings) setSettings(JSON.parse(savedSettings));
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) setSettings(JSON.parse(savedSettings));
 
-      const savedTpl = localStorage.getItem(STORAGE_KEYS.TEMPLATE) as TemplateId | null;
-      if (
-        initialTemplateParam &&
-        TEMPLATES.some((t) => t.id === initialTemplateParam)
-      ) {
-        setTemplateId(initialTemplateParam);
-        const found = TEMPLATES.find((t) => t.id === initialTemplateParam);
-        if (found) {
-          setSettings((prev) => ({ ...prev, accentColor: found.defaultAccent }));
+        const savedTpl = localStorage.getItem(STORAGE_KEYS.TEMPLATE) as TemplateId | null;
+        if (
+          initialTemplateParam &&
+          TEMPLATES.some((t) => t.id === initialTemplateParam)
+        ) {
+          setTemplateId(initialTemplateParam);
+          const found = TEMPLATES.find((t) => t.id === initialTemplateParam);
+          if (found) {
+            setSettings((prev) => ({ ...prev, accentColor: found.defaultAccent }));
+          }
+        } else if (savedTpl && TEMPLATES.some((t) => t.id === savedTpl)) {
+          setTemplateId(savedTpl);
         }
-      } else if (savedTpl && TEMPLATES.some((t) => t.id === savedTpl)) {
-        setTemplateId(savedTpl);
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
-    setHydrated(true);
+      setHydrated(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [initialTemplateParam]);
 
   useEffect(() => {
@@ -124,12 +133,20 @@ export function BuilderWorkspace() {
     const tpl = TEMPLATES.find((t) => t.id === id);
     if (tpl) {
       setSettings((prev) => ({ ...prev, accentColor: tpl.defaultAccent }));
+      trackEvent('template_selected', {
+        template_id: tpl.id,
+        template_tier: tpl.tier,
+      });
     }
   };
 
   const handleExport = async (format: ExportFormat) => {
     setDownloadMenuOpen(false);
     if (isDownloadLocked) {
+      trackEvent('upgrade_clicked', {
+        source: 'download_lock',
+        template_id: selectedTemplate.id,
+      });
       setBlockedTemplateName(selectedTemplate.name);
       setPricingOpen(true);
       return;
@@ -138,6 +155,12 @@ export function BuilderWorkspace() {
     try {
       setExporting(format);
       await exportResume(format, resumeData, 'resume-a4-canvas');
+      trackEvent('resume_downloaded', {
+        format,
+        template_id: selectedTemplate.id,
+        template_tier: selectedTemplate.tier,
+        plan: userPlan,
+      });
       showToast(`Downloaded ${format.toUpperCase()} successfully!`);
     } catch (err) {
       console.error(err);
@@ -160,11 +183,8 @@ export function BuilderWorkspace() {
       {/* Top Navbar */}
       <header className="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3 shrink-0 z-30">
         <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2 font-extrabold text-slate-900 text-lg tracking-tight">
-            <span className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-black">
-              B
-            </span>
-            <span>BrilliantCV</span>
+          <Link href="/" className="flex items-center" aria-label="BrilliantCV Home">
+            <BrandLogo variant="light" compactOnMobile size="sm" />
           </Link>
 
           <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700" title={ats.tips.join(' • ') || 'Great ATS score!'}>
@@ -402,6 +422,11 @@ export function BuilderWorkspace() {
         blockedTemplateName={blockedTemplateName}
         onUpgradeToPro={() => {
           setUserPlan('pro');
+          trackEvent('purchase', {
+            plan: 'pro_monthly',
+            value: 59,
+            currency: 'INR',
+          });
           showToast('Pro Plan (₹59/mo) activated! All 10 templates & exports unlocked.');
         }}
         onSwitchToFree={() => {
