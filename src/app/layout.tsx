@@ -3,8 +3,10 @@ import React, { Suspense } from 'react';
 import { Plus_Jakarta_Sans, JetBrains_Mono, Merriweather } from 'next/font/google';
 import { GlobalJsonLd } from '@/components/JsonLd';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
-import { GA4_MEASUREMENT_ID, GTM_ID } from '@/utils/analytics';
 import './globals.css';
+
+const GTM_ID = 'GTM-WT8ZZNVT';
+const GA4_MEASUREMENT_ID = 'G-MBB9GZ6NV0';
 
 const jakarta = Plus_Jakarta_Sans({
   variable: '--font-sans',
