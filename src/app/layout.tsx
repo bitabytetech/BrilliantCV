@@ -4,7 +4,7 @@ import Script from 'next/script';
 import { Plus_Jakarta_Sans, JetBrains_Mono, Merriweather } from 'next/font/google';
 import { GlobalJsonLd } from '@/components/JsonLd';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
-import { GTM_ID } from '@/utils/analytics';
+import { GA4_MEASUREMENT_ID, GTM_ID } from '@/utils/analytics';
 import './globals.css';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -109,6 +109,16 @@ export default function RootLayout({
     >
       <head>
         <GlobalJsonLd />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA4_MEASUREMENT_ID}', { send_page_view: false });`}
+        </Script>
         <Script id="gtm-init" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

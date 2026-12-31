@@ -5,20 +5,24 @@ export const GA4_MEASUREMENT_ID = 'G-MBB9GZ6NV0';
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 /**
- * Push a PII-free event to Google Tag Manager dataLayer.
+ * Send a PII-free event to GA4 (via gtag) and GTM dataLayer.
  * Never pass user names, emails, phones, or resume text.
  */
 export function trackEvent(event: string, params: Record<string, string | number | boolean> = {}) {
   if (typeof window === 'undefined') return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event,
-    ga4_measurement_id: GA4_MEASUREMENT_ID,
-    ...params,
-  });
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', event, params);
+  } else {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event,
+      ...params,
+    });
+  }
 }
