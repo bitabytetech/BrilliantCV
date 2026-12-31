@@ -11,6 +11,8 @@ interface PricingModalProps {
   onUpgradeToPro: () => void;
   onSwitchToFree: () => void;
   blockedTemplateName?: string;
+  razorpayConfigured?: boolean;
+  onRazorpayUpgrade?: () => void;
 }
 
 export function PricingModal({
@@ -20,6 +22,8 @@ export function PricingModal({
   onUpgradeToPro,
   onSwitchToFree,
   blockedTemplateName,
+  razorpayConfigured = false,
+  onRazorpayUpgrade,
 }: PricingModalProps) {
   if (!open) return null;
 
@@ -151,15 +155,26 @@ export function PricingModal({
 
             <button
               onClick={() => {
-                onUpgradeToPro();
-                onClose();
+                if (currentPlan === 'pro') {
+                  onClose();
+                  return;
+                }
+                if (razorpayConfigured && onRazorpayUpgrade) {
+                  onClose();
+                  onRazorpayUpgrade();
+                } else {
+                  onUpgradeToPro();
+                  onClose();
+                }
               }}
               className="mt-6 w-full py-2.5 rounded-xl text-sm font-bold bg-[#FF7900] hover:bg-[#e56d00] text-white shadow-md shadow-[#FF7900]/20 transition cursor-pointer"
             >
               {currentPlan === 'pro' ? 'Pro Plan Active ✓' : 'Unlock Pro for ₹59/month'}
             </button>
             <p className="text-[11px] text-center text-slate-500 mt-2">
-              Demo preview mode: activates Pro instantly so you can test all Pro downloads.
+              {razorpayConfigured
+                ? 'Secure Razorpay Checkout • UPI, Cards & Netbanking'
+                : 'Demo preview mode: activates Pro instantly until Razorpay keys are added.'}
             </p>
           </div>
         </div>

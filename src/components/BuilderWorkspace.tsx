@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   CheckCircle2,
   ChevronDown,
@@ -16,6 +16,7 @@ import {
   Lock,
   Palette,
   Sparkles,
+  UserCircle2,
 } from 'lucide-react';
 import { DEMO_RESUME } from '@/data/demoResume';
 import { ACCENT_COLORS, TEMPLATES } from '@/data/templates';
@@ -29,6 +30,7 @@ import {
 import { calculateAtsScore } from '@/utils/atsScore';
 import { exportResume } from '@/utils/exportResume';
 import { trackEvent } from '@/utils/analytics';
+import { startRazorpayProCheckout } from '@/utils/razorpayCheckout';
 import { BrandLogo } from './BrandLogo';
 import { ResumeEditorForm } from './ResumeEditorForm';
 import { ResumeRenderer } from './templates/ResumeRenderer';
@@ -43,8 +45,10 @@ const STORAGE_KEYS = {
 };
 
 export function BuilderWorkspace() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialTemplateParam = searchParams.get('template') as TemplateId | null;
+  const cloudResumeId = searchParams.get('id');
 
   const [resumeData, setResumeData] = useState<ResumeData>(DEMO_RESUME);
   const [userPlan, setUserPlan] = useState<PlanType>('free');
@@ -54,6 +58,9 @@ export function BuilderWorkspace() {
     fontFamily: 'sans',
     fontSize: 'md',
   });
+
+  const [authUser, setAuthUser] = useState<{ id: string; name: string; plan: PlanType } | null>(null);
+  const [razorpayConfigured, setRazorpayConfigured] = useState(false);
 
   const [mobilePane, setMobilePane] = useState<'edit' | 'preview'>('edit');
   const [galleryOpen, setGalleryOpen] = useState(false);
@@ -103,6 +110,38 @@ export function BuilderWorkspace() {
     };
   }, [initialTemplateParam]);
 
+  // Sync auth session & cloud resume if ?id= is present
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/me')
+      .then((r) => r.json())
+      .then(async (d) => {
+        if (cancelled) return;
+        setRazorpayConfigured(Boolean(d.razorpayConfigured));
+        if (d.user) {
+          setAuthUser(d.user);
+          setUserPlan(d.user.plan);
+          if (cloudResumeId) {
+            const res = await fetch(`/api/resumes/${cloudResumeId}`);
+            if (res.ok) {
+              const rData = await res.json();
+              if (!cancelled && rData.resume) {
+                setResumeData(rData.resume.data);
+                setTemplateId(rData.resume.template_id);
+                setSettings(rData.resume.settings);
+              }
+            }
+          }
+        }
+      })
+      .catch(() => {
+        // offline/guest fallback
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [cloudResumeId]);
+
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -113,7 +152,25 @@ export function BuilderWorkspace() {
     } catch {
       // ignore storage errors
     }
-  }, [resumeData, userPlan, templateId, settings, hydrated]);
+
+    if (!authUser || !cloudResumeId) return;
+    const timer = setTimeout(() => {
+      fetch(`/api/resumes/${cloudResumeId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: resumeData.personal.fullName
+            ? `${resumeData.personal.fullName} Resume`
+            : resumeData.title,
+          templateId,
+          data: resumeData,
+          settings,
+        }),
+      }).catch(() => {});
+    }, 900);
+
+    return () => clearTimeout(timer);
+  }, [resumeData, userPlan, templateId, settings, hydrated, authUser, cloudResumeId]);
 
   const selectedTemplate = useMemo(
     () => TEMPLATES.find((t) => t.id === templateId) || TEMPLATES[0],
@@ -283,6 +340,15 @@ export function BuilderWorkspace() {
             <span>{userPlan === 'pro' ? 'Pro Active' : 'Upgrade ₹59/mo'}</span>
           </button>
 
+          {/* Account / Dashboard */}
+          <Link
+            href={authUser ? '/dashboard' : '/login'}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-[#087CCB] text-xs font-semibold text-[#0B2B59] transition"
+          >
+            <UserCircle2 className="w-3.5 h-3.5 text-[#087CCB]" />
+            <span>{authUser ? 'Dashboard' : 'Sign In'}</span>
+          </Link>
+
           {/* Download Dropdown */}
           <div className="relative">
             <button
@@ -420,6 +486,25 @@ export function BuilderWorkspace() {
         onClose={() => setPricingOpen(false)}
         currentPlan={userPlan}
         blockedTemplateName={blockedTemplateName}
+        razorpayConfigured={razorpayConfigured}
+        onRazorpayUpgrade={() => {
+          startRazorpayProCheckout({
+            onRequireLogin: () => {
+              showToast('Please sign in first to upgrade to Pro.');
+              router.push('/login');
+            },
+            onError: (msg) => showToast(msg),
+            onSuccess: () => {
+              setUserPlan('pro');
+              trackEvent('purchase', {
+                plan: 'pro_monthly',
+                value: 59,
+                currency: 'INR',
+              });
+              showToast('Payment verified! Pro Plan (₹59/mo) activated.');
+            },
+          });
+        }}
         onUpgradeToPro={() => {
           setUserPlan('pro');
           trackEvent('purchase', {

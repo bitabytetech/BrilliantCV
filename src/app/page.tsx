@@ -41,6 +41,12 @@ export default function HomePage() {
 
           <div className="flex items-center gap-3">
             <Link
+              href="/login"
+              className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-bold text-[#0B2B59] hover:bg-slate-100 transition"
+            >
+              Sign In
+            </Link>
+            <Link
               href="/builder"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF7900] hover:bg-[#e56d00] text-white text-sm font-bold shadow-sm transition"
             >

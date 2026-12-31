@@ -9,19 +9,25 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "docx": "^9.23.0",
     "file-saver": "^2.0.5",
     "html-to-image": "^2.3.98",
+    "jose": "^6.3.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.97.0",
     "next": "16.5.3",
+    "pg": "^8.23.1",
+    "razorpay": "^2.9.9",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
     "@types/file-saver": "^2.0.7",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
